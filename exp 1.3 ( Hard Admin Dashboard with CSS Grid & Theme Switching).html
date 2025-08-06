@@ -1,0 +1,70 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Dashboard</title>
+<style>
+    :root {
+        --bg-color: #ffffff;
+        --text-color: #000000;
+        --card-color: #f0f0f0;
+    }
+    [data-theme="dark"] {
+        --bg-color: #1e1e1e;
+        --text-color: #ffffff;
+        --card-color: #333333;
+    }
+    body {
+        background-color: var(--bg-color);
+        color: var(--text-color);
+        font-family: Arial, sans-serif;
+        margin: 0;
+        padding: 0;
+    }
+    .dashboard {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 20px;
+        padding: 20px;
+    }
+    .card {
+        background: var(--card-color);
+        padding: 20px;
+        border-radius: 8px;
+        text-align: center;
+    }
+    header {
+        padding: 10px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        background: var(--card-color);
+    }
+    button {
+        padding: 8px 12px;
+        cursor: pointer;
+    }
+</style>
+</head>
+<body data-theme="light">
+<header>
+    <h1>Admin Dashboard</h1>
+    <button onclick="toggleTheme()">Switch Theme</button>
+</header>
+<div class="dashboard">
+    <div class="card">Users: 120</div>
+    <div class="card">Revenue: $5000</div>
+    <div class="card">Orders: 300</div>
+    <div class="card">Feedback: 85</div>
+</div>
+
+<script>
+function toggleTheme() {
+    const body = document.body;
+    body.dataset.theme = body.dataset.theme === "light" ? "dark" : "light";
+}
+</script>
+</body>
+</html>
